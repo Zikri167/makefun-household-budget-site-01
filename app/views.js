@@ -82,7 +82,17 @@
       '<div class="month-pick"><label for="monthSelect">Lihat bulan</label>' +
       '<select id="monthSelect">' + monthOptions(month) + '</select>' +
       (s.live ? '<p class="hint">Bulan berjalan — angka ikut transaksi terbaru.</p>' : '<p class="hint">Ringkasan bulan lalu dari catatan tersimpan.</p>') +
-      '</div></section>';
+      '</div>' +
+      '<svg class="hero-decor" viewBox="0 0 300 150" aria-hidden="true" focusable="false">' +
+      '<g fill="none" stroke="#f2a007" stroke-width="3" stroke-linecap="round">' +
+      '<path d="M20 140 A 130 130 0 0 1 280 140" opacity="0.85"/>' +
+      '<path d="M55 140 A 95 95 0 0 1 245 140" opacity="0.55"/>' +
+      '<path d="M90 140 A 60 60 0 0 1 210 140" opacity="0.35"/></g>' +
+      '<g fill="#f2a007"><circle cx="150" cy="52" r="7"/><circle cx="38" cy="118" r="4" opacity="0.7"/>' +
+      '<circle cx="262" cy="118" r="4" opacity="0.7"/><circle cx="105" cy="28" r="3" opacity="0.55"/>' +
+      '<circle cx="198" cy="28" r="3" opacity="0.55"/></g>' +
+      '<circle cx="150" cy="104" r="16" fill="none" stroke="#f7f3e8" stroke-width="3"/>' +
+      '<circle cx="150" cy="104" r="6" fill="#f7f3e8"/></svg></section>';
 
     html += '<section class="cards">' +
       card('Pemasukan', rp(s.income), 'Gaji + usaha sampingan', 'in') +
@@ -122,7 +132,7 @@
 
   function txRow(tx) {
     var isIn = tx.type === 'in';
-    var cat = isIn ? { name: tx.src === 'usaha' ? 'Usaha Sampingan' : (tx.src === 'gaji-ibu' ? 'Gaji Ibu' : 'Gaji Ayah'), color: '#16a34a', icon: '💰' } : catById(tx.cat);
+    var cat = isIn ? { name: tx.src === 'usaha' ? 'Usaha Sampingan' : (tx.src === 'gaji-ibu' ? 'Gaji Ibu' : 'Gaji Ayah'), color: '#177245', icon: '💰' } : catById(tx.cat);
     return '<li><span class="tx-icon" style="background:' + cat.color + '22;color:' + cat.color + '">' + cat.icon + '</span>' +
       '<span class="tx-main"><b>' + esc(tx.desc) + '</b><small>' + tx.date + ' · ' + cat.name + '</small></span>' +
       '<span class="tx-amt ' + (isIn ? 'in' : 'out') + '">' + (isIn ? '+' : '−') + rp(tx.amount) + '</span></li>';
@@ -172,7 +182,7 @@
       count: rows.length,
       html: rows.map(function (tx) {
         var isIn = tx.type === 'in';
-        var cat = isIn ? { name: 'Pemasukan', color: '#16a34a' } : catById(tx.cat);
+        var cat = isIn ? { name: 'Pemasukan', color: '#177245' } : catById(tx.cat);
         return '<tr><td>' + tx.date + '</td><td>' + esc(tx.desc) + '</td>' +
           '<td><span class="chip" style="border-color:' + cat.color + ';color:' + cat.color + '">' + cat.name + '</span></td>' +
           '<td class="num ' + (isIn ? 'in' : 'out') + '">' + (isIn ? '+' : '−') + rp(tx.amount) + '</td>' +
@@ -199,7 +209,7 @@
         var over = spent > limit;
         return '<li><div class="budget-head"><span><span class="dot" style="background:' + c.color + '"></span>' + c.name + '</span>' +
           '<span><b>' + rp(spent) + '</b> / ' + rp(limit) + ' · ' + pct + '%</span></div>' +
-          progressBar(pct, over ? '#dc2626' : c.color) +
+          progressBar(pct, over ? '#c22727' : c.color) +
           (over ? '<p class="warn">⚠ Melewati anggaran sebesar ' + rp(spent - limit) + '.</p>' : (pct >= 85 ? '<p class="warn soft">Mendekati batas — sisa ' + rp(limit - spent) + '.</p>' : '<p class="hint">Sisa ' + rp(limit - spent) + '.</p>')) + '</li>';
       }).join('') + '</ul></section>';
     html += '<section class="panel"><h2>Ubah anggaran</h2><p class="hint">Pilih kategori dan batas baru, lalu simpan. Perubahan tersimpan di browser Anda.</p>' +
@@ -252,7 +262,7 @@
       card('Rata-rata Sisa', rp(avgIn - avgOut), 'per bulan untuk ditabung', 'save') +
       card('Kategori Terbesar', topCat.name, rp(catTotals[topCat.id]) + ' dalam setahun', 'budget') + '</section>';
     html += '<section class="panel"><h2>Pemasukan vs pengeluaran</h2>' + C.bars(months) +
-      '<p class="legend-line"><span class="dot" style="background:#16a34a"></span>Pemasukan &nbsp; <span class="dot" style="background:#dc2626"></span>Pengeluaran</p></section>';
+      '<p class="legend-line"><span class="dot" style="background:#177245"></span>Pemasukan &nbsp; <span class="dot" style="background:#c22727"></span>Pengeluaran</p></section>';
     html += '<section class="panel"><h2>Tren sisa uang bulanan</h2>' + C.line(months) +
       '<p class="hint">Bulan paling hemat: <b>' + best.label + '</b> (sisa ' + rp(best.income - best.expense) + '). Bulan paling boros: <b>' + worst.label + '</b> (sisa ' + rp(worst.income - worst.expense) + ').</p></section>';
     html += '<section class="panel"><h2>Rincian per bulan</h2><div class="table-wrap"><table class="tx-table"><thead><tr><th>Bulan</th><th class="num">Pemasukan</th><th class="num">Pengeluaran</th><th class="num">Sisa</th></tr></thead><tbody>' +
