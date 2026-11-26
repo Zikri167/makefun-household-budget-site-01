@@ -1,0 +1,171 @@
+/* style.css — tampilan Dompet Keluarga: hijau zamrud, krem hangat,
+   aksen amber. Responsif: satu kolom di HP, grid di desktop. */
+
+:root {
+  --green: #166534;
+  --green-deep: #14532d;
+  --teal: #0d9488;
+  --amber: #d97706;
+  --red: #dc2626;
+  --ink: #1e293b;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --bg: #f8faf5;
+  --card: #ffffff;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.55;
+}
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+a { color: var(--green); }
+a:hover { color: var(--green-deep); }
+
+h1 { font-size: 1.7rem; line-height: 1.25; margin: 1.4rem 0 0.4rem; }
+h2 { font-size: 1.15rem; margin: 0 0 0.8rem; }
+.lede { color: var(--muted); max-width: 62ch; margin: 0.2rem 0 1.2rem; }
+.hint { color: var(--muted); font-size: 0.88rem; }
+.eyebrow { color: var(--teal); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8rem; margin: 0; }
+
+/* Header */
+.topbar { background: var(--green-deep); color: #fff; position: sticky; top: 0; z-index: 10; }
+.topbar-inner { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
+.brand { color: #fff; font-weight: 800; font-size: 1.15rem; text-decoration: none; white-space: nowrap; }
+.nav { display: flex; gap: 2px; flex-wrap: wrap; }
+.nav a { color: #d1fae5; text-decoration: none; padding: 6px 10px; border-radius: 8px; font-size: 0.95rem; }
+.nav a:hover { background: #ffffff22; color: #fff; }
+.nav a.active { background: #fff; color: var(--green-deep); font-weight: 700; }
+
+/* Hero + kartu statistik */
+.hero { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 28px 0 8px; }
+.hero h1 { font-size: 2rem; margin-top: 0.4rem; }
+.month-pick { min-width: 220px; }
+.month-pick label, .form-grid label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
+select, input[type="text"], input[type="number"], input[type="date"], input[type="search"] {
+  width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 9px;
+  font: inherit; background: #fff; color: var(--ink);
+}
+.tx-table tr:hover td { background: #f0fdf4; }
+.tx-table .total-row td { background: #f8faf5; border-top: 2px solid var(--line); }
+.nav a:focus-visible, .btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+select:focus, input:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 18px 0; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+.stat-label { margin: 0; color: var(--muted); font-size: 0.85rem; }
+.stat-value { margin: 4px 0; font-size: 1.45rem; font-weight: 800; }
+.stat-sub { margin: 0; color: var(--muted); font-size: 0.85rem; }
+.stat-out .stat-value { color: var(--red); }
+.stat-warn .stat-value { color: var(--red); }
+.stat-save .stat-value { color: var(--teal); }
+.stat-in .stat-value { color: var(--green); }
+
+/* Panel & grid */
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin: 16px 0; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.goal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+/* Donat + legenda */
+.donut-wrap { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+.chart-svg { max-width: 100%; height: auto; }
+.chart-center-num { font-size: 15px; font-weight: 800; fill: var(--ink); }
+.chart-center-lbl { font-size: 11px; fill: var(--muted); }
+.chart-axis { font-size: 11px; fill: var(--muted); }
+.chart-grid { stroke: #e2e8f0; stroke-width: 1; }
+.chart-zero { stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 4 3; }
+.chart-empty { font-size: 13px; fill: var(--muted); }
+.legend { list-style: none; margin: 0; padding: 0; }
+.legend li { padding: 4px 0; font-size: 0.95rem; }
+.legend b { float: right; margin-left: 16px; }
+.legend-line { margin: 10px 0 0; color: var(--muted); font-size: 0.9rem; }
+.dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: baseline; }
+
+/* Daftar transaksi */
+.tx-list { list-style: none; margin: 0; padding: 0; }
+.tx-list li { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.tx-list li:last-child { border-bottom: 0; }
+.tx-icon { width: 36px; height: 36px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+.tx-main { flex: 1; min-width: 0; }
+.tx-main b { display: block; font-size: 0.95rem; }
+.tx-main small { color: var(--muted); }
+.tx-amt { font-weight: 700; white-space: nowrap; }
+.tx-amt.in { color: var(--green); }
+.tx-amt.out { color: var(--red); }
+
+/* Tabel */
+.table-wrap { overflow-x: auto; }
+.tx-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.tx-table th, .tx-table td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); }
+.tx-table .num { text-align: right; white-space: nowrap; }
+.tx-table .num.in { color: var(--green); font-weight: 600; }
+.tx-table .num.out { color: var(--red); font-weight: 600; }
+.tx-table .empty { text-align: center; color: var(--muted); padding: 24px 8px; }
+.chip { border: 1px solid; border-radius: 999px; padding: 2px 9px; font-size: 0.82rem; white-space: nowrap; }
+
+/* Toolbar & form */
+.toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.toolbar input[type="search"] { flex: 1; min-width: 180px; }
+.toolbar select { width: auto; min-width: 170px; }
+.form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-items: end; }
+.form-grid .btn { justify-self: start; }
+.deposit-form { display: flex; gap: 8px; align-items: end; margin-top: 12px; }
+.deposit-form label { flex: 1; }
+
+.btn { display: inline-block; padding: 9px 16px; border-radius: 9px; border: 1px solid var(--line); background: #fff; color: var(--green-deep); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.btn:hover { background: #f0fdf4; }
+.btn.primary { background: var(--green); border-color: var(--green); color: #fff; }
+.btn.primary:hover { background: var(--green-deep); }
+.btn.danger { color: var(--red); border-color: #fecaca; }
+.btn.danger:hover { background: #fef2f2; }
+.btn.small { padding: 5px 10px; font-size: 0.85rem; }
+
+/* Anggaran */
+.budget-list { list-style: none; margin: 0; padding: 0; }
+.budget-list li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.budget-list li:last-child { border-bottom: 0; }
+.budget-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 0.95rem; margin-bottom: 6px; }
+.bar { height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; }
+.warn { color: var(--red); font-weight: 600; font-size: 0.9rem; margin: 6px 0 0; }
+.warn.soft { color: var(--amber); }
+.month-pick.inline { display: flex; gap: 10px; align-items: center; margin: 4px 0 0; }
+.month-pick.inline select { width: auto; }
+
+/* Tujuan */
+.goal-card h2 { margin-bottom: 4px; }
+.goal-nums { font-size: 1.05rem; }
+.goal-nums b { font-size: 1.25rem; }
+
+/* Kalkulator */
+.split-result { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; }
+.split-row { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px dashed var(--line); }
+.split-row b { white-space: nowrap; }
+
+.steps li { margin-bottom: 8px; }
+
+/* Footer */
+.footer { border-top: 1px solid var(--line); margin-top: 36px; padding: 20px 0 28px; color: var(--muted); font-size: 0.9rem; }
+
+/* HP */
+@media (max-width: 760px) {
+  h1 { font-size: 1.45rem; }
+  .hero h1 { font-size: 1.6rem; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .grid-2, .goal-grid { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-grid .btn { justify-self: stretch; }
+  .topbar-inner { gap: 8px; }
+  .nav a { padding: 5px 8px; font-size: 0.88rem; }
+  .stat-value { font-size: 1.2rem; }
+  .deposit-form { flex-direction: column; align-items: stretch; }
+  .deposit-form .btn { width: 100%; }
+}
